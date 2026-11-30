@@ -1,0 +1,41 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "georuler",
+  "version": "3.2.2",
+  "description": "Reconstruct property deeds (Metes & Bounds, bearings, azimuths, chains, rods, feet), audit 1:N closure error, calculate exact PostGIS WGS84 land areas (acres, sq ft, hectares), view 3D satellite maps, export AutoCAD DXF & sync to mobile GPS.",
+  "author": {
+    "name": "Connect Brands LLC",
+    "url": "https://georuler.app"
+  },
+  "homepage": "https://georuler.app",
+  "repository": "https://github.com/davimaciel1/georuler-mcp",
+  "license": "MIT",
+  "keywords": [
+    "gis",
+    "surveying",
+    "land",
+    "real-estate",
+    "postgis",
+    "cad",
+    "dxf",
+    "gps",
+    "acreage",
+    "deed"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "GeoRuler — GPS Land Area, Deeds & CAD",
+        "shortDescription": "Reconstruct deeds (Metes & Bounds), calculate WGS84 acres/hectares, 3D maps & AutoCAD DXF.",
+        "longDescription": "Official PostGIS WGS84 geodesic surveying engine by Connect Brands LLC. Paste or photograph any property deed (Metes & Bounds, quadrant bearings, azimuths, chains, rods, poles, links, feet, or meters) to reconstruct the parcel polygon, audit 1:N linear closure precision, calculate exact acreage (acres, sq ft, hectares, m²), open an interactive 3D satellite map, export projected UTM AutoCAD .DXF / KML, and sync 2-way with the GeoRuler mobile GPS app.",
+        "developerName": "Connect Brands LLC",
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive"
+        ],
+        "defaultPrompt": "Reconstruct this Metes & Bounds property deed, audit the 1:N closure error, and generate the 3D satellite map."
+      },
+      "requires_local_executor": false
+    }
+  }
+}
