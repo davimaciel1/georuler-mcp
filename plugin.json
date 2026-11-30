@@ -1,0 +1,41 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "georuler",
+  "version": "3.2.0",
+  "description": "Reconstruct property deeds (Metes & Bounds, Matrículas, Rumos, Azimuths), audit 1:N closure error, calculate PostGIS WGS84 land areas (ha, m², alqueires, acres), generate 3D satellite maps, KML/DXF, and sync lots to mobile GPS.",
+  "author": {
+    "name": "Connect Brands LLC",
+    "url": "https://georuler.app"
+  },
+  "homepage": "https://georuler.app",
+  "repository": "https://github.com/davimaciel1/georuler-mcp",
+  "license": "MIT",
+  "keywords": [
+    "gis",
+    "surveying",
+    "topography",
+    "real-estate",
+    "postgis",
+    "cad",
+    "dxf",
+    "gps",
+    "agtech",
+    "deed"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "GeoRuler — Topografia, Matrículas & Área Rural CAD",
+        "shortDescription": "Reconstrua matrículas (rumos/azimutes), calcule áreas WGS84 (ha/alqueires/acres) e gere mapa 3D.",
+        "longDescription": "Motor geodésico PostGIS WGS84 oficial do GeoRuler. Cole ou fotografe qualquer matrícula de imóvel ou escritura (rumos, azimutes, braças, léguas, chains, rods, pés) para reconstruir o polígono, auditar o erro de fechamento linear (1:N) e tolerância INCRA, converter em hectares, m², alqueire paulista/mineiro/baiano e acres, abrir o Mapa Satélite 3D interativo e sincronizar com o app GeoRuler no celular (Android/iOS).",
+        "developerName": "Connect Brands LLC",
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive"
+        ],
+        "defaultPrompt": "Reconstrua esta matrícula de imóvel em rumos/azimutes, audite o erro de fechamento 1:N e gere o mapa 3D."
+      },
+      "requires_local_executor": false
+    }
+  }
+}

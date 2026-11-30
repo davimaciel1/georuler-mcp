@@ -1,0 +1,12 @@
+{
+  "$schema": "https://raw.githubusercontent.com/google-gemini/gemini-cli/main/packages/cli/schemas/gemini-extension.json",
+  "name": "georuler",
+  "version": "3.2.0",
+  "description": "GeoRuler PostGIS WGS84 land surveying, property deed reconstruction (Metes & Bounds, Matrículas, Rumos), 1:N closure audit, 3D satellite maps, KML/DXF & mobile GPS sync.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "georuler": {
+      "httpUrl": "https://georuler.app/mcp"
+    }
+  }
+}
