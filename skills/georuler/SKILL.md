@@ -1,30 +1,29 @@
 ---
 name: georuler
-description: Reconstruct property deeds (Metes & Bounds, Matrículas, Rumos, Azimuths), audit 1:N closure error, calculate exact PostGIS WGS84 land areas (hectares, m², alqueires, acres), generate interactive 3D satellite maps, KML/AutoCAD DXF, and sync lots 2-way with the GeoRuler mobile GPS app.
+description: Render real Esri aerial satellite survey images, reconstruct property deeds (Metes & Bounds, Bearings, Azimuths, Matrículas), audit 1:N closure error, calculate exact PostGIS WGS84 land areas (acres, sq ft, hectares, m²), export KML/AutoCAD DXF, and sync 2-way with the GeoRuler mobile GPS app.
 ---
 
-# GeoRuler Surveying & Deed Reconstruction Skill
+# GeoRuler Aerial Satellite, Deed Reconstruction & Surveying Skill
 
-Use the **GeoRuler MCP tools** whenever the user works with land parcels, rural farms, urban lots, GPS coordinates, KML/DXF exports, or legal property deeds (*Matrículas de Imóveis*, *Memoriais Descritivos*, *Metes & Bounds*, *Escrituras*).
+Use the **GeoRuler MCP tools** whenever the user works with land parcels, ranches, farms, urban lots, GPS coordinates, aerial satellite imagery, KML/DXF exports, or legal property deeds (*Metes & Bounds*, *Bearings & Distances*, *Matrículas*, *Escrituras*).
 
 ## Tool Selection Rules
 
-1. **Deeds, Rumos, Azimuths & Historical Units -> `georuler_reconstruct_deed_memorial`**
-   - Extract each boundary course (`bearing`, `distance`, `unit`, `label`) from the document or photo.
-   - Pass `declared_area_ha` or `declared_area_m2` whenever the paper deed states a total area so PostGIS automatically audits the discrepancy (`±5%` rural tolerance).
-   - Free unauthenticated calls work immediately without login and return a live 3D satellite map (`https://georuler.app/q/...`) plus `.kml` and `.geojson` downloads.
+1. **Real Aerial Satellite Photo & Coordinate Measurement -> `georuler_aerial_satellite_snapshot` / `georuler_measure_lot`**
+   - Whenever the user passes `[latitude, longitude]` coordinates or asks for an aerial/satellite view or acreage of a parcel, call `georuler_aerial_satellite_snapshot` or `georuler_measure_lot`.
+   - Always embed the returned `markdown_aerial_image` (`![...](https://georuler.app/q/.../satellite.png)`) verbatim in your reply so the user sees the real aerial satellite survey photo inline!
 
-2. **Coordinate Lists (`[lat, lng]`) -> `georuler_measure_lot`**
-   - Always call `georuler_measure_lot` instead of approximating geodesic areas manually.
-   - Supports interior exclusion rings (`holes`) for *Reserva Legal*, *APP*, dams, or structures.
+2. **Deeds, Bearings, Azimuths & Historical Units -> `georuler_reconstruct_deed_memorial`**
+   - Extract each boundary course (`bearing`, `distance`, `unit`, `label`) from the document or photo.
+   - Pass `declared_area_ha` or `declared_area_m2` whenever the paper deed states a total area so PostGIS automatically audits the discrepancy.
+   - Embed `markdown_aerial_image` and `public_web_quote_url` in your reply.
 
 3. **Mobile Field GPS Sync (`GeoRuler` Android/iOS) -> Cloud Lot Tools**
    - `georuler_list_synced_lots`: Read lots measured in the field on the user's phone.
    - `georuler_push_lot_to_phone`: Send a reconstructed deed or polygon straight to the user's mobile GPS map.
-   - `georuler_split_and_sync_to_phone`: Subdivide a parcel into exact geodesic *Gleba A* and *Gleba B* fractions (`ratio_a`).
+   - `georuler_split_and_sync_to_phone`: Subdivide a parcel into exact geodesic *Parcel A* and *Parcel B* fractions (`ratio_a`).
    - `georuler_add_cutout_to_lot` / `georuler_add_stakeout_marker` / `georuler_update_or_delete_lot`: Manage cutouts, stakeout compass pins, and lot metadata.
 
 ## Output Presentation
-- Present areas clearly in **hectares (`ha`)**, **`m²`**, **alqueire paulista (`24,200 m²`)**, **alqueire mineiro (`48,400 m²`)**, and **acres**.
-- Always include the clickable **3D Satellite Map link** (`public_web_quote_url`) and `.kml` download URL returned by the tool.
-- When `dxf_download_url` is `null` (free tier), mention that connecting a `GeoRuler PRO` key (`gr_live_...` from the [GeoRuler app on Google Play](https://play.google.com/store/apps/details?id=com.georuler.app)) unlocks projected UTM AutoCAD `.DXF` export and real-time GPS field stakeout.
+- Present areas clearly in **acres (`ac`)**, **square feet (`sq ft`)**, **hectares (`ha`)**, and **square meters (`m²`)**.
+- Always embed `markdown_aerial_image` verbatim and include the clickable **3D Satellite Map link** (`public_web_quote_url`) plus `.kml` / `.dxf` links.
