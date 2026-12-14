@@ -1,27 +1,25 @@
-{
-    "$schema":  "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-    "name":  "app.georuler/georuler",
-    "title":  "GeoRuler â€” GPS Land Area, Metes \u0026 Bounds Deeds \u0026 CAD",
-    "description":  "Reconstruct property deeds, check 1:N closure, calculate WGS84 acres/ha \u0026 sync mobile GPS.",
-    "version":  "3.2.5",
-    "websiteUrl":  "https://georuler.app",
-    "icons":  [
-                  {
-                      "src":  "https://georuler.app/logo.png",
-                      "mimeType":  "image/png",
-                      "sizes":  [
-                                    "512x512"
-                                ]
-                  }
-              ],
-    "repository":  {
-                       "url":  "https://github.com/davimaciel1/georuler-mcp",
-                       "source":  "github"
-                   },
-    "remotes":  [
-                    {
-                        "type":  "streamable-http",
-                        "url":  "https://georuler.app/mcp"
-                    }
-                ]
+﻿{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "app.georuler/georuler",
+  "title": "GeoRuler — GPS Land Area, Metes & Bounds Deeds & CAD",
+  "description": "Reconstruct property deeds, check 1:N closure, calculate WGS84 acres/ha & sync mobile GPS.",
+  "version": "3.3.1",
+  "websiteUrl": "https://georuler.app",
+  "icons": [
+    {
+      "src": "https://georuler.app/logo.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/davimaciel1/georuler-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://georuler.app/mcp"
+    }
+  ]
 }
