@@ -1,7 +1,7 @@
 {
   "name": "georuler",
-  "version": "3.2.0",
-  "description": "Reconstruct property deeds (Metes & Bounds / Matrículas / Rumos), audit 1:N closure error, calculate PostGIS WGS84 geodesic areas (ha, m², alqueires, acres), generate 3D satellite maps, and sync lots to the GeoRuler mobile GPS app.",
+  "version": "3.3.1",
+  "description": "Reconstruct deeds (Metes & Bounds, Matrículas, Rumos), check closure and calculate WGS84 area without saving. A confirmed location enables aerial previews. With consent, sync lots to mobile GPS and access 3D links.",
   "author": {
     "name": "Connect Brands LLC",
     "url": "https://georuler.app"
