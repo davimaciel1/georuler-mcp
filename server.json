@@ -1,4 +1,4 @@
-﻿{
+{
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "app.georuler/georuler",
   "title": "GeoRuler — GPS Land Area, Metes & Bounds Deeds & CAD",
