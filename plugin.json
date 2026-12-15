@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "georuler",
-  "version": "3.2.2",
-  "description": "Reconstruct property deeds (Metes & Bounds, bearings, azimuths, chains, rods, feet), audit 1:N closure error, calculate exact PostGIS WGS84 land areas (acres, sq ft, hectares), view 3D satellite maps, export AutoCAD DXF & sync to mobile GPS.",
+  "version": "3.3.1",
+  "description": "Preview property deeds and WGS84 land areas without saving. Check 1:N closure, view aerial imagery for confirmed locations and sync to mobile GPS with consent. Saved lots support 3D maps and CAD exports.",
   "author": {
     "name": "Connect Brands LLC",
     "url": "https://georuler.app"
@@ -27,13 +27,13 @@
       "interface": {
         "displayName": "GeoRuler — GPS Land Area, Deeds & CAD",
         "shortDescription": "Reconstruct deeds (Metes & Bounds), calculate WGS84 acres/hectares, 3D maps & AutoCAD DXF.",
-        "longDescription": "Official PostGIS WGS84 geodesic surveying engine by Connect Brands LLC. Paste or photograph any property deed (Metes & Bounds, quadrant bearings, azimuths, chains, rods, poles, links, feet, or meters) to reconstruct the parcel polygon, audit 1:N linear closure precision, calculate exact acreage (acres, sq ft, hectares, m²), open an interactive 3D satellite map, export projected UTM AutoCAD .DXF / KML, and sync 2-way with the GeoRuler mobile GPS app.",
+        "longDescription": "GeoRuler by Connect Brands LLC reconstructs deed courses, checks linear closure and calculates WGS84 area. Preview imagery requires a confirmed starting location. Previews do not save, sync or generate public links. With explicit permission, save and sync located parcels for mobile GPS, 3D links and downloads. Anyone with a public link can open the parcel.",
         "developerName": "Connect Brands LLC",
         "category": "Productivity",
         "capabilities": [
           "Interactive"
         ],
-        "defaultPrompt": "Reconstruct this Metes & Bounds property deed, audit the 1:N closure error, and generate the 3D satellite map."
+        "defaultPrompt": "Reconstruct this Metes & Bounds deed, audit the closure error and show an aerial preview if the starting point is confirmed."
       },
       "requires_local_executor": false
     }
