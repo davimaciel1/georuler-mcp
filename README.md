@@ -18,14 +18,18 @@ Official **Model Context Protocol (MCP)** plugin and extension for **[GeoRuler](
 | Tool | Safety Mode | Description |
 | :--- | :--- | :--- |
 | `georuler_aerial_satellite_snapshot` | Read-only (Free instant) | Renders a real high-resolution Esri World Imagery aerial satellite survey photo with parcel boundary, vertex pins (`P1..Pn`), North compass, and Acres/SqFt/Hectares HUD directly inside the chat. |
-| `georuler_measure_lot` | Read-only (Free instant) | Exact PostGIS 3.4 WGS84 spheroid area (`acres`, `sq ft`, `ha`, `m²`, *alqueires*), segment azimuths, UTM coordinates, inline aerial satellite photo, 3D map (`https://georuler.app/q/...`), and KML/GeoJSON/DXF. |
-| `georuler_reconstruct_deed_memorial` | Read-only (Free instant) | Reconstructs WGS84 polygons from legal property deeds (*Metes & Bounds*, *Bearings*, *Azimuths*, *Matrículas*) in feet, chains, rods, links, meters, or *braças*; audits `1:N` linear closure error + aerial photo. |
+| `georuler_measure_lot` | Read-only (Free instant) | Calculates WGS84 area (`acres`, `sq ft`, `ha`, `m²`, *alqueires*), outer perimeter, segment azimuths and UTM coordinates, with an inline aerial preview. |
+| `georuler_reconstruct_deed_memorial` | Read-only (Free instant) | Checks deed measurements and linear closure error (`1:N`). Supply both coordinates of the confirmed first monument to position the parcel and preview imagery. |
 | `georuler_list_synced_lots` | Read-only (OAuth / Key) | Lists all field-measured GPS lots, cutouts, markers, and aerial satellite PNG links synced from the GeoRuler mobile app. |
-| `georuler_push_lot_to_phone` | Write (OAuth / Key) | Sends a polygon or reconstructed deed directly to the user's GeoRuler phone app for offline GPS field stakeout. |
+| `georuler_push_lot_to_phone` | Write (OAuth / Key) | Creates or replaces a saved lot, syncs to mobile GPS and can generate a public link. Obtain explicit consent before calling. |
 | `georuler_split_and_sync_to_phone` | Write (OAuth / Key) | Subdivides a parcel into exact geodesic *Parcel A* & *Parcel B* fractions preserving interior cutouts. |
 | `georuler_add_cutout_to_lot` | Write (OAuth / Key) | Subtracts interior exclusion rings (ponds, easements, reserves, structures) and recalculates net area. |
 | `georuler_add_stakeout_marker` | Write (OAuth / Key) | Adds named GPS stakeout pins (*Corner*, *Gate*, *Obstacle*, *Note*) for field compass navigation. |
 | `georuler_update_or_delete_lot` | Destructive (OAuth / Key) | Renames, groups, annotates, or soft-deletes a synced parcel. |
+
+The three preview tools do not save parcels, sync to a device or create public links. A deed without a confirmed starting point yields measurements only. Its area and closure cannot establish its location. Use saved parcels for 3D links and downloads. Anyone who receives a public link can open it.
+
+The local stdio proxy checks the server's `georuler.app/previewOnly` capability before sending preview data. Upgrade the remote endpoint first. Older endpoints could save measurements even when marked read-only.
 
 ---
 
@@ -41,7 +45,7 @@ Add the remote Streamable HTTP MCP URL directly in your AI client:
 ```text
 https://georuler.app/mcp
 ```
-*(No authentication is required for instant deed reconstruction, WGS84 area calculation, and 3D satellite maps. Optional OAuth 2.1 + PKCE or `gr_live_...` pairing key connects 2-way mobile GPS sync and AutoCAD `.DXF` export.)*
+No sign-in is required for previews. Use OAuth or a pairing key to access saved lots and mobile GPS sync. DXF availability depends on the subscription.
 
 ### 3. Claude Code
 ```bash
